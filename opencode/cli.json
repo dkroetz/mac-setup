@@ -1,0 +1,23 @@
+{
+  "theme": {
+    "mode": "dark"
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true,
+    "thinking": "hide",
+    "permissions": "autoaccept"
+  },
+  "animations": true,
+  "tabs": {
+    "enabled": false,
+    "indicators": "status"
+  },
+  "prompt": {
+    "editor": false,
+    "image_preview": true
+  }
+}

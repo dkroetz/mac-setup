@@ -57,10 +57,10 @@ async function fetchCatalog(): Promise<{
   digest: string;
   models: Record<string, Record<string, unknown>>;
 } | null> {
-  const apiKey = process.env.FUTILIFY_GW_V2_API_KEY?.trim();
+  const apiKey = process.env.FUTILIFY_GW_API_KEY?.trim();
   if (!apiKey) {
     process.stderr.write(
-      "[futilify-gateway-models] FUTILIFY_GW_V2_API_KEY is not set; skipping catalog fetch\n",
+      "[futilify-gateway-models] FUTILIFY_GW_API_KEY is not set; skipping catalog fetch\n",
     );
     return null;
   }
@@ -274,7 +274,9 @@ function applyV2Model(
 
 /**
  * Fetches model metadata from the Futilify gateway into provider futilify-gw
- * so opencode.json can stay small. Entries already present in config still win.
+ * so opencode.json can stay small. Config entries still win: OpenCode applies
+ * configuration overrides over transform output, so a configured field (for
+ * example `name`) takes precedence while catalog metadata fills the rest.
  * The endpoint can be overridden with FUTILIFY_GATEWAY_CATALOG_URL.
  *
  * V2 API (2.0.x): the old ctx.catalog domain was split; models under an
@@ -297,7 +299,10 @@ export default {
       // baseURL, apiKey); models can only be added under an available one.
       if (!editor.provider.get(PROVIDER_ID)) return;
       for (const [modelID, spec] of Object.entries(discovered)) {
-        if (editor.get(PROVIDER_ID, modelID)) continue;
+        // Deliberately also update models declared in opencode.json: OpenCode
+        // applies config overrides over transform output at commit time, so
+        // configured fields (name, limit, ...) still win while catalog
+        // metadata is preserved for them.
         editor.update(PROVIDER_ID, modelID, (model) => {
           applyV2Model(model as unknown as Record<string, unknown>, spec, modelID);
         });
