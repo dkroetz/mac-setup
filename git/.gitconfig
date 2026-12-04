@@ -1,0 +1,16 @@
+[user]
+	name = dkroetz
+	email = 31731024+dkroetz@users.noreply.github.com
+	# Set per machine: gpg --list-secret-keys --keyid-format LONG
+	# git config --global user.signingkey <KEY_ID>
+[gpg]
+	program = /opt/homebrew/bin/gpg
+[commit]
+	gpgsign = true
+# Written by `gh auth setup-git`
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
