@@ -1,0 +1,27 @@
+# Use zsh (macOS default) as default shell
+command = /bin/zsh
+
+# Keybinds
+## Get terminal focus with `Ctrl + <` key
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
+# Auto-update settings (stable = stable releases, tip = nightly builds)
+auto-update = check
+auto-update-channel = stable
+
+# Style settings
+background-opacity = 1
+theme = Material Darker
+font-family = FiraMono Nerd Font Mono
+font-size = 14
+font-thicken = true
+font-thicken-strength = 180
+alpha-blending = linear-corrected
+
+# SSH
+shell-integration-features = ssh-env,ssh-terminfo
+
+# Shaders
+custom-shader-animation = always
+custom-shader = ~/.config/ghostty/shaders/cursor_sweep.glsl
+custom-shader = ~/.config/ghostty/shaders/ripple_cursor.glsl
