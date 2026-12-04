@@ -2,15 +2,10 @@
 .env
 .opencode/
 node_modules/
-.agents/context/plans/
-
-
 .DS_Store
-__pycache__/
-.pytest_cache/
-.pdm-build/
-**.pyc
 
-# Never commit real shell secrets (example file is tracked)
+# Never commit real secrets (example files are tracked)
 .zshenv.local
 **/.zshenv.local
+**/service.json
+**/auth.json
