@@ -2,45 +2,23 @@
 #   cp zsh/.zshenv.local.example ~/.zshenv.local
 #   chmod 600 ~/.zshenv.local
 #
+# Sourced by ~/.zshenv, so every zsh (interactive or not) sees these.
 # NEVER commit ~/.zshenv.local or paste real secrets into this repo.
 
-# --- XDG directories ---
-export XDG_CONFIG_HOME="$HOME/.config"
+# --- Non-secret local preferences ---
+export OPENCODE_ENABLE_EXA=1
+export _ZO_EXCLUDE_DIRS='/tmp:/var:/proc:/sys:/.venv:/node_modules:/__pycache__'
 
-# --- AI / LLM providers ---
-export OPENROUTER_API_KEY='replace-me'
-export KILO_API_KEY='replace-me'
-export TOGETHER_API_KEY='replace-me'
-export GOOGLE_GENERATIVE_AI_API_KEY='replace-me'
-# export XAI_API_KEY='replace-me'
-export OPENCODE_API_KEY='replace-me'
-export OPEN_CODE_GO_API_KEY='replace-me'
-export OPENCODE_GO_API_KEY2='replace-me'
-export INCEPTION_API_KEY='replace-me'
-export DEEPSEEK_API_KEY='replace-me'
-export CURSOR_API_KEY='replace-me'
+# --- Jira MCP (opencode/opencode.json) ---
+export JIRA_URL='https://your-site.atlassian.net/'
+export JIRA_USERNAME='you@example.com'
+export JIRA_API_TOKEN='replace-me'
+
+# --- OpenCode providers ---
 export FUTILIFY_GW_API_KEY='replace-me'
-export FUTILIFY_GW_V2_API_KEY='replace-me'
-export ALIBABA_TOKEN_PLAN_API_KEY='replace-me'
-export ALIBABA_CODING_PLAN_API_KEY="$ALIBABA_TOKEN_PLAN_API_KEY"
-export ALIBABA_CLOUD_MODELS_API_KEY='replace-me'
-# export HF_TOKEN='replace-me'
+export AZURE_FOUNDRY_BASE_URL='https://your-resource.services.ai.azure.com/openai/v1'
+export AZURE_FOUNDRY_API_KEY='replace-me'
 
-# --- GitHub ---
-export GITHUB_CLAW_ISSUE_API_KEY='replace-me'
-export GITHUB_MCP_PAT='replace-me'
-# export GH_TOKEN='replace-me'
-
-# --- Project / SaaS ---
-export PLANE_API_KEY='replace-me'
-export LINEAR_API_KEY='replace-me'
-
-# --- X / Twitter OAuth ---
-export X_BEARER_TOKEN='replace-me'
-export X_OAUTH_CONSUMER_KEY='replace-me'
-export X_OAUTH_CONSUMER_SECRET='replace-me'
-export X_OAUTH_CLIENT_KEY='replace-me'
-export X_OAUTH_CLIENT_SECRET='replace-me'
-
-# --- Browserless (WebSocket URL includes a token — treat as secret) ---
-export BROWSERLESS_URL='ws://127.0.0.1:3000?token=replace-me'
+# --- Disabled MCPs (fill in if/when you enable them) ---
+# export DATABRICKS_MCP_URL='https://adb-<workspace-id>.<n>.azuredatabricks.net/api/2.0/mcp/sql'
+# export DATABRICKS_TOKEN='replace-me'

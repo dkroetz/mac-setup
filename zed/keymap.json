@@ -52,19 +52,19 @@
   {
     "context": "Editor",
     "bindings": {
-      "alt-space": "editor::ShowCompletions",
-    },
+      "alt-space": "editor::ShowCompletions"
+    }
   },
   {
     "context": "Workspace",
     "bindings": {
-      "alt-v": "multi_workspace::ToggleWorkspaceSidebar",
-    },
+      "alt-v": "multi_workspace::ToggleWorkspaceSidebar"
+    }
   },
   {
     "context": "Workspace",
     "unbind": {
-      "alt-cmd-j": "multi_workspace::ToggleWorkspaceSidebar",
-    },
-  },
+      "alt-cmd-j": "multi_workspace::ToggleWorkspaceSidebar"
+    }
+  }
 ]

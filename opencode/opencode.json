@@ -1,0 +1,267 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "./plugins/futilify-gw"
+  ],
+  "mcp": {
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/denis.kroetz/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/denis.kroetz",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      },
+      "snyk": {
+        "type": "local",
+        "disabled": true,
+        "command": [
+          "/bin/zsh",
+          "-c",
+          "exec /opt/homebrew/bin/snyk mcp -t stdio"
+        ],
+        "environment": {
+          "SNYK_API": "https://api.eu.snyk.io"
+        }
+      },
+      "miro": {
+        "type": "remote",
+        "disabled": true,
+        "url": "https://mcp.miro.com/"
+      },
+      "jira": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-atlassian"
+        ],
+        "environment": {
+          "JIRA_URL": "{env:JIRA_URL}",
+          "JIRA_USERNAME": "{env:JIRA_USERNAME}",
+          "JIRA_API_TOKEN": "{env:JIRA_API_TOKEN}"
+        }
+      },
+      "azure": {
+        "type": "local",
+        "disabled": true,
+        "command": [
+          "npx",
+          "-y",
+          "@azure/mcp@latest",
+          "server",
+          "start"
+        ]
+      },
+      "databricks": {
+        "type": "remote",
+        "disabled": true,
+        "url": "{env:DATABRICKS_MCP_URL}",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:DATABRICKS_TOKEN}"
+        }
+      },
+      "figma": {
+        "type": "remote",
+        "disabled": true,
+        "url": "https://mcp.figma.com/mcp"
+      },
+      "figma-desktop": {
+        "type": "remote",
+        "disabled": true,
+        "url": "http://127.0.0.1:3845/mcp",
+        "oauth": false
+      },
+      "linear": {
+        "type": "remote",
+        "disabled": true,
+        "url": "https://mcp.linear.app/mcp"
+      }
+    }
+  },
+  "providers": {
+    "futilify-gw": {
+      "name": "Github Copilot",
+      "env": [
+        "FUTILIFY_GW_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://gw-v3.futilify.com/v1",
+        "apiKey": "{env:FUTILIFY_GW_API_KEY}"
+      }
+    },
+    "azure-foundry": {
+      "name": "Azure Foundry",
+      "env": [
+        "AZURE_FOUNDRY_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/azure",
+      "settings": {
+        "baseURL": "{env:AZURE_FOUNDRY_BASE_URL}",
+        "apiKey": "{env:AZURE_FOUNDRY_API_KEY}",
+        "useDeploymentBasedUrls": false
+      },
+      "models": {
+        "gpt-5.6-luna": {
+          "name": "GPT-5.6 Luna",
+          "capabilities": {
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [
+            {
+              "id": "none",
+              "settings": {
+                "reasoningEffort": "none"
+              }
+            },
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            }
+          ]
+        },
+        "gpt-5.6-terra": {
+          "name": "GPT-5.6 Terra",
+          "capabilities": {
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [
+            {
+              "id": "none",
+              "settings": {
+                "reasoningEffort": "none"
+              }
+            },
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            }
+          ]
+        },
+        "gpt-5.6-sol": {
+          "name": "GPT-5.6 Sol",
+          "capabilities": {
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [
+            {
+              "id": "none",
+              "settings": {
+                "reasoningEffort": "none"
+              }
+            },
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

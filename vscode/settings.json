@@ -1,31 +1,22 @@
 {
-  // UI & workspace controls
   "workbench.startupEditor": "none",
-  "workbench.colorTheme": "Catppuccin Alt Mocha",
+  "workbench.colorTheme": "Best Themes - Brogrammer",
   "workbench.iconTheme": "catppuccin-perfect-latte",
-  "workbench.productIconTheme": "a-file-icon-vscode-product-icon-theme",
-  "workbench.sideBar.location": "right",
-  "workbench.statusBar.visible": true,
   "window.zoomLevel": 1.5,
   "breadcrumbs.enabled": true,
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
-  "security.workspace.trust.untrustedFiles": "open",
-  "update.showReleaseNotes": false,
-  "files.associations": {
-    "*.jinja": "jinja"
-  },
-
-  // Version control preferences
   "git.confirmSync": false,
   "git.enableSmartCommit": false,
   "git.useEditorAsCommitInput": true,
   "git.autofetch": true,
   "git.enableCommitSigning": true,
-  "git.openRepositoryInParentFolders": "always",
-  "githubPullRequests.pullBranch": "never",
-
-  // Editor defaults
+  "json.format.keepLines": true,
+  "security.workspace.trust.untrustedFiles": "open",
+  "update.showReleaseNotes": false,
+  "workbench.sideBar.location": "right",
+  "workbench.statusBar.visible": true,
+  "zenMode.hideLineNumbers": false,
   "editor.fontLigatures": false,
   "editor.fontWeight": "500",
   "editor.fontSize": 13,
@@ -37,17 +28,8 @@
   "editor.formatOnSave": false,
   "editor.accessibilitySupport": "off",
   "editor.screenReaderAnnounceInlineSuggestion": false,
-  "editor.defaultFormatter": "charliermarsh.ruff",
-  "editor.codeActionsOnSave": {},
-
-  // Terminal + theming
   "terminal.integrated.fontWeight": 550,
-  "terminal.integrated.defaultProfile.osx": "fish",
-  "terminal.external.linuxExec": "ghostty",
-  "terminal.external.osxExec": "Ghostty.app",
   "workbench.colorCustomizations": {
-    // The background is optional
-    // "terminal.background": "#282a36",
     "terminalCursor.background": "#282a36",
     "terminalCursor.foreground": "#97979b",
     "terminal.selectionBackground": "#97979b33",
@@ -69,8 +51,8 @@
     "terminal.ansiBrightCyan": "#9aedfe",
     "terminal.ansiBrightWhite": "#eff0eb"
   },
-
-  // GitHub Copilot
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "workbench.productIconTheme": "a-file-icon-vscode-product-icon-theme",
   "github.copilot.enable": {
     "*": true,
     "plaintext": false,
@@ -80,17 +62,22 @@
   "github.copilot.nextEditSuggestions.enabled": true,
   "github.copilot.chat.codeGeneration.useInstructionFiles": false,
   "github.copilot.chat.codesearch.enabled": true,
-
-  "chat.viewSessions.orientation": "stacked",
-
-  // Python & notebook tooling
-  "python.analysis.typeCheckingMode": "standard",
+  "[python]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "explicit"
+    },
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.defaultFoldingRangeProvider": "charliermarsh.ruff"
+  },
+  "ruff.organizeImports": true,
+  "ruff.fixAll": true,
   "python.analysis.autoFormatStrings": true,
   "python.analysis.autoImportCompletions": false,
   "python.terminal.activateEnvInCurrentTerminal": true,
-  "ruff.organizeImports": true,
-  "ruff.fixAll": true,
-  "jupyter.runStartupCommands": ["%load_ext autoreload", "%autoreload 2"],
+  "jupyter.runStartupCommands": [
+    "%load_ext autoreload",
+    "%autoreload 2"
+  ],
   "jupyter.askForKernelRestart": false,
   "notebook.output.textLineLimit": 40,
   "notebook.defaultFormatter": "charliermarsh.ruff",
@@ -99,21 +86,28 @@
     "editor.indentSize": 4,
     "editor.insertSpaces": true
   },
-
-  // Formatter overrides
-  "[python]": {
-    "editor.codeActionsOnSave": {
-      "source.organizeImports.ruff": "explicit"
-    },
-    "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.defaultFoldingRangeProvider": "charliermarsh.ruff"
-  },
+  "redhat.telemetry.enabled": true,
+  "githubLocalActions.dockerDesktopPath": "/Applications/Docker.app",
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "prettier.trailingComma": "none",
+  "python.analysis.typeCheckingMode": "standard",
+  "[terraform]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "hashicorp.terraform"
+  },
+  "[terraform-vars]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "hashicorp.terraform"
+  },
+  "python.venvFolders": [
+    "~/dev/python/pdm/venvs/"
+  ],
+  "chat.agent.maxRequests": 50,
   "[dockercompose]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 4,
@@ -134,12 +128,37 @@
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "terminal.external.linuxExec": "ghostty",
+  "terminal.external.osxExec": "Ghostty.app",
+  "sonarlint.focusOnNewCode": false,
+  "sonarlint.automaticAnalysis": true,
   "[yaml]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "prettier.trailingComma": "none",
-
-  // Other tooling
-  "redhat.telemetry.enabled": true,
-  "githubLocalActions.dockerDesktopPath": "/Applications/Docker.app"
+  "editor.codeActionsOnSave": {},
+  "git.openRepositoryInParentFolders": "always",
+  "files.associations": {
+    "*.jinja": "jinja"
+  },
+  "githubPullRequests.pullBranch": "never",
+  "editor.defaultFormatter": "charliermarsh.ruff",
+  "chat.viewSessions.orientation": "stacked",
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
+  "chat.mcp.gallery.enabled": true,
+  "workbench.editor.useModal": "some",
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+  "pgsql.openQueryResultsInTabByDefaultDoNotShowPrompt": true,
+  "chat.mcp.serverSampling": {}
 }

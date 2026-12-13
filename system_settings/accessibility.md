@@ -12,7 +12,8 @@
 ## Hover Text
 - Hover Text -> Off
 - Hover Typing -> Off
-## Display -> Default
+## Display
+- Reduce motion -> On *(manual: macOS blocks writing this from the CLI)*
 ## Spoken Content -> Default
 ## Audio Descriptions
 - Play audio descriptions when available -> Off

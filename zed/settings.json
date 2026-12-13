@@ -8,15 +8,33 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   // General Settings
+  "diff_view_style": "split",
+  "markdown_preview": {
+    "max_width": 1400.0,
+    "limit_content_width": true
+  },
+  "context_servers": {
+    
+  },
   "calls": {
-    "mute_on_join": true
+    "mute_on_join": true,
   },
   "vim_mode": true,
   "cli_default_open_behavior": "new_window",
   // UI Configuration
   "ui_font_size": 18.0,
   "ui_font_weight": 500.0,
-  "ui_font_family": "FiraMono Nerd Font",
+  "ui_font_family": "FiraMono Nerd Font Propo",
+  "auto_install_extensions": {
+    "zedokai": true,
+    "csv": true,
+    "dockerfile": true,
+    "git-firefly": true,
+    "html": true,
+    "sql": true,
+    "terraform": true,
+    "toml": true
+  },
   "theme": {
     "mode": "dark",
     "light": "One Light",
@@ -29,8 +47,8 @@
   },
   // Buffer Settings
   "buffer_font_size": 17.0,
-  "buffer_font_weight": 500,
-  "buffer_font_family": "FiraMono Nerd Font",
+  "buffer_font_weight": 400,
+  "buffer_font_family": "FiraMono Nerd Font Propo",
   "buffer_line_height": "standard",
   // AI Configuration
   "agent_ui_font_size": 14.5,
@@ -42,16 +60,21 @@
     "codex-acp": {
       "default_config_options": {
         "model": "gpt-5.4-mini",
-        "mode": "auto"
+        "mode": "auto",
       },
       "type": "registry",
     },
     "cursor": {
+      "default_config_options": {
+        "model": "grok-4.5"
+      },
       "type": "registry",
     },
     "opencode": {
       "default_config_options": {
-        "model": "opencode-go/kimi-k2.7-code"
+        "mode": "engineer",
+        "effort": "thinking",
+        "model": "futilify-gw/grok-composer-2.5-fast",
       },
       "type": "registry",
     },
@@ -66,9 +89,10 @@
     "thinking_display": "preview",
     "default_profile": "write",
     "default_model": {
-      "provider": "opencode",
-      "model": "free/nemotron-3-super-free",
-      "enable_thinking": false,
+      "effort": "high",
+      "provider": "copilot_chat",
+      "model": "gpt-5.6-luna",
+      "enable_thinking": true,
     },
     "dock": "left",
     "favorite_models": [],
@@ -91,10 +115,12 @@
   // Tab Bar
   "tab_bar": {
     "show_nav_history_buttons": true,
-    "show": false,
+    "show": true,
+    "show_tab_bar_buttons": true,
   },
   "tabs": {
     "file_icons": true,
+    "show_close_button": "always"
   },
   // Title Bar
   "title_bar": {
